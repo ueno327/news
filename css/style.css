@@ -6,6 +6,8 @@
   /* 紙面カラー */
   --paper: #fffdf8;
   --paper-deep: #f3eee3;
+  /* グリッドの空きマス（視認用に少し暗く） */
+  --grid-void: #ddd6c8;
   --ink: #1a1a1a;
   --ink-soft: #444444;
   --rule: #1a1a1a;
@@ -224,6 +226,7 @@ button,
   margin-left: calc(-1 * var(--content-pad-x));
   margin-right: calc(-1 * var(--content-pad-x));
   width: calc(100% + 2 * var(--content-pad-x));
+  background: var(--grid-void);
 }
 
 .article-card {
@@ -235,6 +238,7 @@ button,
   border-right: 0;
   transition: background-color 0.15s ease;
   min-height: 10rem;
+  background: var(--paper);
 }
 
 .article-card:hover,
@@ -470,6 +474,7 @@ button,
   margin-right: calc(-1 * var(--content-pad-x));
   width: calc(100% + 2 * var(--content-pad-x));
   border-top: var(--rule-width) solid var(--rule);
+  background: var(--grid-void);
 }
 
 .genre-tile {
@@ -479,6 +484,7 @@ button,
   border-right: 0;
   padding: 1.35rem 1.15rem;
   min-height: 7.5rem;
+  background: var(--paper);
 }
 
 .genre-tile:hover {
