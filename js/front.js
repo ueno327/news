@@ -14,15 +14,13 @@
 
     return `
       <a class="article-card article-card--${escapeHtml(size)}" href="article.html?id=${encodeURIComponent(article.id)}">
-        <div class="article-card__body">
-          <div class="article-card__meta">
-            <span class="genre-label" style="color:${escapeHtml(color)}; border-color:${escapeHtml(color)}">${escapeHtml(genreName)}</span>
-            <span>${escapeHtml(formatShortDate(article.publishedAt))}</span>
-            <span>${escapeHtml(article.source || "")}</span>
-          </div>
-          <p class="article-card__summary">${escapeHtml(article.summary || "")}</p>
+        <div class="article-card__meta">
+          <span class="genre-label" style="color:${escapeHtml(color)}; border-color:${escapeHtml(color)}">${escapeHtml(genreName)}</span>
+          <span>${escapeHtml(formatShortDate(article.publishedAt))}</span>
+          <span>${escapeHtml(article.source || "")}</span>
         </div>
         <h2 class="article-card__title">${escapeHtml(article.title)}</h2>
+        <p class="article-card__summary">${escapeHtml(article.summary || "")}</p>
       </a>
     `;
   }

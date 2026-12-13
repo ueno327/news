@@ -24,11 +24,9 @@
           const count = counts[genre.id] || 0;
           return `
             <a class="genre-tile" href="genre.html?id=${encodeURIComponent(genre.id)}">
-              <div class="genre-tile__meta">
-                <span class="genre-label" style="color:${escapeHtml(genre.color)}; border-color:${escapeHtml(genre.color)}">GENRE</span>
-                <p class="genre-tile__count">${count}本の記事</p>
-              </div>
+              <span class="genre-label" style="color:${escapeHtml(genre.color)}; border-color:${escapeHtml(genre.color)}">GENRE</span>
               <p class="genre-tile__name">${escapeHtml(genre.name)}</p>
+              <p class="genre-tile__count">${count}本の記事</p>
             </a>
           `;
         })
