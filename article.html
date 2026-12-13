@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="記事の詳細（見出し・出典・短い説明・元記事リンク）" />
+    <title>記事｜多角新聞</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <div class="paper-sheet">
+        <header class="site-header">
+          <nav class="top-nav" aria-label="メインメニュー">
+            <a href="index.html">一面</a>
+            <a href="genres.html">ジャンル一覧</a>
+            <a href="about.html">このサイトについて</a>
+          </nav>
+          <div class="masthead">
+            <p class="masthead__name" id="site-name"><a href="index.html">多角新聞</a></p>
+            <p class="masthead__tagline" id="site-tagline">おすすめの外側へ、毎日すこしだけ。</p>
+          </div>
+          <div class="issue-bar">
+            <span id="issue-date">——</span>
+            <span class="issue-bar__number" id="issue-number">第—号</span>
+          </div>
+        </header>
+
+        <main class="site-main">
+          <article id="article-root">
+            <div class="status-box">記事を読み込み中…</div>
+          </article>
+
+          <section aria-labelledby="related-heading" style="margin-top: 1.5rem">
+            <h2 class="section-title" id="related-heading">関連記事</h2>
+            <div id="related-root">
+              <div class="status-box">関連記事を準備中…</div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          <p>本文全文は掲載していません。必ず出典元で内容を確認してください。</p>
+        </footer>
+      </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/article.js"></script>
+  </body>
+</html>

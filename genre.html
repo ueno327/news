@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="ジャンル別の記事一覧と基礎知識コーナー" />
+    <title>ジャンル｜多角新聞</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <div class="paper-sheet">
+        <header class="site-header">
+          <nav class="top-nav" aria-label="メインメニュー">
+            <a href="index.html">一面</a>
+            <a href="genres.html">ジャンル一覧</a>
+            <a href="about.html">このサイトについて</a>
+          </nav>
+          <div class="masthead">
+            <p class="masthead__name" id="site-name"><a href="index.html">多角新聞</a></p>
+            <p class="masthead__tagline" id="site-tagline">おすすめの外側へ、毎日すこしだけ。</p>
+          </div>
+          <div class="issue-bar">
+            <span id="issue-date">——</span>
+            <span class="issue-bar__number" id="issue-number">第—号</span>
+          </div>
+        </header>
+
+        <main class="site-main">
+          <h1 class="section-title" id="genre-title">ジャンル</h1>
+          <div id="genre-intro">
+            <div class="status-box">基礎知識を読み込み中…</div>
+          </div>
+          <h2 class="section-title">このジャンルの記事</h2>
+          <div id="genre-articles" aria-live="polite">
+            <div class="status-box">記事一覧を読み込み中…</div>
+          </div>
+        </main>
+
+        <footer class="site-footer">
+          <p><a href="genres.html">ジャンル一覧に戻る</a></p>
+        </footer>
+      </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/genre.js"></script>
+  </body>
+</html>

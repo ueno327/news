@@ -1,0 +1,571 @@
+/* =========================================================
+   多角新聞 - 見た目の調整はまずこのファイルの変数から
+   ========================================================= */
+
+:root {
+  /* 紙面カラー */
+  --paper: #fffdf8;
+  --paper-deep: #f3eee3;
+  --ink: #1a1a1a;
+  --ink-soft: #444444;
+  --rule: #1a1a1a;
+  --rule-light: #cfc7b8;
+  --accent-issue: #8b1e1e;
+
+  /* フォント（指定どおり） */
+  --font-display: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", serif;
+  --font-body: "Yu Gothic", "YuGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+
+  /* 余白・罫線 */
+  --page-pad: clamp(0.75rem, 2.5vw, 1.75rem);
+  --grid-gap: 0;
+  --radius: 0;
+  --rule-width: 1px;
+  --rule-thick: 3px;
+
+  /* レイアウト幅 */
+  --max-width: 1100px;
+  --masthead-size: clamp(2.4rem, 8vw, 4.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper-deep);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--accent-issue);
+}
+
+button,
+.button {
+  font-family: var(--font-body);
+}
+
+/* ---------- 共通シェル ---------- */
+
+.site-shell {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--page-pad);
+}
+
+.paper-sheet {
+  background: var(--paper);
+  border: var(--rule-width) solid var(--rule);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.site-header {
+  border-bottom: var(--rule-thick) double var(--rule);
+  padding: 0.85rem 1rem 1rem;
+}
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.1rem;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  border-bottom: var(--rule-width) solid var(--rule-light);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.top-nav a {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.top-nav a:hover,
+.top-nav a[aria-current="page"] {
+  border-bottom-color: var(--ink);
+}
+
+.masthead {
+  text-align: center;
+  padding: 0.4rem 0 0.7rem;
+}
+
+.masthead__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--masthead-size);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+}
+
+.masthead__name a {
+  text-decoration: none;
+}
+
+.masthead__tagline {
+  margin: 0.35rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+}
+
+.issue-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  border-top: var(--rule-width) solid var(--rule);
+  border-bottom: var(--rule-width) solid var(--rule);
+  padding: 0.4rem 0.15rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+}
+
+.issue-bar__number {
+  color: var(--accent-issue);
+  font-weight: 700;
+}
+
+.site-main {
+  padding: 0.9rem 1rem 1.4rem;
+}
+
+.site-footer {
+  border-top: var(--rule-thick) double var(--rule);
+  padding: 0.9rem 1rem 1.1rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+/* ---------- ジャンルラベル ---------- */
+
+.genre-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid currentColor;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* ---------- 一面グリッド（新聞っぽい段組み） ---------- */
+
+.front-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: var(--rule-width) solid var(--rule);
+}
+
+.article-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 0.95rem 0.85rem;
+  border-bottom: var(--rule-width) solid var(--rule);
+  border-right: 0;
+  transition: background-color 0.15s ease;
+  min-height: 7.5rem;
+}
+
+.article-card:hover,
+.article-card:focus-visible {
+  background: #f7f1e6;
+  outline: none;
+}
+
+.article-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.7rem;
+  align-items: center;
+  margin-bottom: 0.45rem;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.article-card__title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  font-size: 1.05rem;
+}
+
+.article-card--hero .article-card__title {
+  font-size: clamp(1.35rem, 3.4vw, 1.85rem);
+}
+
+.article-card--large .article-card__title {
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+}
+
+.article-card__summary {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-card--hero .article-card__summary {
+  -webkit-line-clamp: 5;
+  font-size: 0.95rem;
+}
+
+.article-card--small .article-card__summary {
+  -webkit-line-clamp: 2;
+}
+
+.front-note {
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.75rem;
+  border: var(--rule-width) dashed var(--rule-light);
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- 記事詳細 ---------- */
+
+.article-page__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.article-page__title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 4.5vw, 2.1rem);
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+}
+
+.source-box {
+  border: var(--rule-thick) solid var(--rule);
+  padding: 0.85rem 1rem;
+  margin: 0 0 1.2rem;
+  background: #faf6ee;
+}
+
+.source-box__label {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.source-box__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.article-page__summary {
+  margin: 0 0 1.3rem;
+  font-size: 1.02rem;
+}
+
+.article-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1.6rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--accent-issue);
+  border-color: var(--accent-issue);
+  color: #fff;
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button--ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.section-title {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: var(--rule-width) solid var(--rule);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+}
+
+.related-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--rule-width) solid var(--rule);
+}
+
+.related-list li {
+  border-bottom: var(--rule-width) solid var(--rule-light);
+}
+
+.related-list a {
+  display: block;
+  text-decoration: none;
+  padding: 0.8rem 0.2rem;
+}
+
+.related-list a:hover {
+  background: #f7f1e6;
+}
+
+.related-list__title {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.related-list__badge {
+  font-size: 0.72rem;
+  color: var(--accent-issue);
+  letter-spacing: 0.06em;
+}
+
+/* ---------- ジャンル ---------- */
+
+.genre-intro {
+  border: var(--rule-width) solid var(--rule);
+  padding: 1rem;
+  margin-bottom: 1.2rem;
+  background: #faf7f0;
+}
+
+.genre-intro__eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: var(--accent-issue);
+}
+
+.genre-intro__title {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.genre-intro__body {
+  margin: 0;
+}
+
+.genre-intro__source {
+  margin: 0.7rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.genre-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.genre-tile {
+  display: block;
+  text-decoration: none;
+  border: var(--rule-width) solid var(--rule);
+  padding: 0.9rem 0.95rem;
+  min-height: 4.5rem;
+}
+
+.genre-tile:hover {
+  background: #f7f1e6;
+}
+
+.genre-tile__name {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.genre-tile__count {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.article-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.article-list li {
+  border-bottom: var(--rule-width) solid var(--rule-light);
+}
+
+.article-list a {
+  display: block;
+  text-decoration: none;
+  padding: 0.85rem 0.15rem;
+}
+
+.article-list a:hover {
+  background: #f7f1e6;
+}
+
+.article-list__title {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ---------- 状態表示 ---------- */
+
+.status-box {
+  padding: 1.2rem 0.4rem;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.status-box--error {
+  color: var(--accent-issue);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- タブレット以上：新聞の段組み ---------- */
+
+@media (min-width: 720px) {
+  .front-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .article-card {
+    border-right: var(--rule-width) solid var(--rule);
+  }
+
+  .article-card--hero {
+    grid-column: span 4;
+    grid-row: span 2;
+    min-height: 16rem;
+  }
+
+  .article-card--large {
+    grid-column: span 3;
+    min-height: 12rem;
+  }
+
+  .article-card--medium {
+    grid-column: span 2;
+    min-height: 11rem;
+  }
+
+  .article-card--small {
+    grid-column: span 2;
+    min-height: 9rem;
+  }
+
+  .genre-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .genre-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .article-card--hero {
+    grid-column: span 4;
+  }
+}
+
+/* スマホ：タップしやすい高さ */
+@media (max-width: 719px) {
+  .article-card {
+    min-height: 8.5rem;
+    padding: 1rem 0.7rem;
+  }
+
+  .article-card__title {
+    font-size: 1.12rem;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .article-page__actions .button--ghost {
+    width: 100%;
+  }
+}

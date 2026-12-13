@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="多角新聞について。探究テーマと使い方、著作権への配慮。" />
+    <title>このサイトについて｜多角新聞</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <div class="paper-sheet">
+        <header class="site-header">
+          <nav class="top-nav" aria-label="メインメニュー">
+            <a href="index.html">一面</a>
+            <a href="genres.html">ジャンル一覧</a>
+            <a href="about.html" aria-current="page">このサイトについて</a>
+          </nav>
+          <div class="masthead">
+            <p class="masthead__name" id="site-name"><a href="index.html">多角新聞</a></p>
+            <p class="masthead__tagline" id="site-tagline">おすすめの外側へ、毎日すこしだけ。</p>
+          </div>
+          <div class="issue-bar">
+            <span id="issue-date">——</span>
+            <span class="issue-bar__number" id="issue-number">第—号</span>
+          </div>
+        </header>
+
+        <main class="site-main">
+          <h1 class="section-title">このサイトについて</h1>
+
+          <section class="genre-intro">
+            <h2 class="genre-intro__title">ねらい</h2>
+            <p class="genre-intro__body">
+              おすすめアルゴリズムに任せるだけだと、似た情報ばかりが目に入りやすくなります。多角新聞は、社会・科学・地元・ヒップホップ・鉄道など、あえて広いジャンルを一面に混ぜて並べることで、「偏った情報だけを見てしまう状態」を少し壊すことを目指す高校の探究活動（ASEP）用サイトです。
+            </p>
+          </section>
+
+          <section class="genre-intro">
+            <h2 class="genre-intro__title">載せるもの / 載せないもの</h2>
+            <p class="genre-intro__body">
+              載せるのは、見出し・ジャンル・出典名・日付・RSSの短い説明・元記事へのリンクです。記事の全文は著作権保護のため掲載しません。AIによる要約APIも使いません（利用者が18歳未満のため、かつ無料・静的公開の方針のため）。
+            </p>
+          </section>
+
+          <section class="genre-intro">
+            <h2 class="genre-intro__title">更新について</h2>
+            <p class="genre-intro__body">
+              GitHub Actions で1日1回（日本時間の朝6時ごろ）、確認済みのRSSから記事データを取得して JSON を更新します。取得に失敗したフィードがあっても、サイト全体は落ちないように作っています。古い記事は一定日数で一覧から外れます。
+            </p>
+          </section>
+
+          <section class="genre-intro">
+            <h2 class="genre-intro__title">見た目の調整</h2>
+            <p class="genre-intro__body">
+              デザインは <code>css/style.css</code> の変数（色・余白・フォント）から変えられます。ページ構造は各 HTML、動きは <code>js/</code> 配下に分けてあります。
+            </p>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          <p>詳しい作り方は README.md を参照してください。</p>
+        </footer>
+      </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/about.js"></script>
+  </body>
+</html>

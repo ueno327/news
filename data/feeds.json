@@ -1,0 +1,284 @@
+{
+  "notes": "利用規約で見出し・リンクの掲載可否を確認できたものだけ enabled:true にしています。未確認のものは取得しません。朝日新聞RSSは転載禁止のため候補からも除外しています。",
+  "feeds": [
+    {
+      "id": "nhk-social",
+      "genreId": "society",
+      "name": "NHK NEWS WEB（社会）",
+      "url": "https://www.nhk.or.jp/rss/news/cat1.xml",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "見出し・リンク・短い説明の掲載を想定。全文転載はしない。"
+    },
+    {
+      "id": "nhk-international",
+      "genreId": "world",
+      "name": "NHK NEWS WEB（国際）",
+      "url": "https://www.nhk.or.jp/rss/news/cat6.xml",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": ""
+    },
+    {
+      "id": "nhk-politics",
+      "genreId": "politics",
+      "name": "NHK NEWS WEB（政治）",
+      "url": "https://www.nhk.or.jp/rss/news/cat4.xml",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": ""
+    },
+    {
+      "id": "nhk-economy",
+      "genreId": "economy",
+      "name": "NHK NEWS WEB（経済）",
+      "url": "https://www.nhk.or.jp/rss/news/cat5.xml",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": ""
+    },
+    {
+      "id": "nhk-science",
+      "genreId": "science",
+      "name": "NHK NEWS WEB（科学・医療）",
+      "url": "https://www.nhk.or.jp/rss/news/cat3.xml",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "科学・医療系。医療ジャンルにも振り分け可能。"
+    },
+    {
+      "id": "nasa-breaking",
+      "genreId": "space",
+      "name": "NASA Breaking News",
+      "url": "https://www.nasa.gov/rss/dyn/breaking_news.rss",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。見出しとリンクのみ掲載。"
+    },
+    {
+      "id": "nasa-image",
+      "genreId": "space",
+      "name": "NASA Image of the Day",
+      "url": "https://www.nasa.gov/rss/dyn/lg_image_of_the_day.rss",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。"
+    },
+    {
+      "id": "bbc-science",
+      "genreId": "science",
+      "name": "BBC Science & Environment",
+      "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。BBCは個人・非商用の見出しリンク利用が一般的に認められやすいが、利用時は最新のTermsを再確認すること。"
+    },
+    {
+      "id": "bbc-world",
+      "genreId": "world",
+      "name": "BBC World",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。"
+    },
+    {
+      "id": "guardian-environment",
+      "genreId": "environment",
+      "name": "The Guardian Environment",
+      "url": "https://www.theguardian.com/environment/rss",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。GuardianはオープンなRSSを提供。"
+    },
+    {
+      "id": "guardian-tech",
+      "genreId": "tech",
+      "name": "The Guardian Technology",
+      "url": "https://www.theguardian.com/uk/technology/rss",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。"
+    },
+    {
+      "id": "guardian-culture",
+      "genreId": "culture",
+      "name": "The Guardian Culture",
+      "url": "https://www.theguardian.com/uk/culture/rss",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。"
+    },
+    {
+      "id": "guardian-sport",
+      "genreId": "sports",
+      "name": "The Guardian Sport",
+      "url": "https://www.theguardian.com/uk/sport/rss",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。"
+    },
+    {
+      "id": "guardian-fashion",
+      "genreId": "fashion",
+      "name": "The Guardian Fashion",
+      "url": "https://www.theguardian.com/fashion/rss",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。"
+    },
+    {
+      "id": "nhl-news",
+      "genreId": "sports",
+      "name": "例: 追加スポーツRSS",
+      "url": "",
+      "status": "unconfirmed",
+      "enabled": false,
+      "notes": "未確認。国内スポーツ紙のRSSは規約確認後に追加。"
+    },
+    {
+      "id": "techcrunch",
+      "genreId": "tech",
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/feed/",
+      "status": "unconfirmed",
+      "enabled": false,
+      "notes": "未確認。利用規約の再確認が必要。"
+    },
+    {
+      "id": "polygon",
+      "genreId": "games",
+      "name": "Polygon",
+      "url": "https://www.polygon.com/rss/index.xml",
+      "status": "unconfirmed",
+      "enabled": false,
+      "notes": "未確認。"
+    },
+    {
+      "id": "pitchfork",
+      "genreId": "music",
+      "name": "Pitchfork",
+      "url": "https://pitchfork.com/feed/feed-news/rss",
+      "status": "unconfirmed",
+      "enabled": false,
+      "notes": "未確認。ヒップホップ含む音楽。"
+    },
+    {
+      "id": "rollingstone",
+      "genreId": "hiphop",
+      "name": "Rolling Stone Music",
+      "url": "https://www.rollingstone.com/music/music-news/feed/",
+      "status": "unconfirmed",
+      "enabled": false,
+      "notes": "未確認。"
+    },
+    {
+      "id": "ann-anime",
+      "genreId": "anime",
+      "name": "Anime News Network",
+      "url": "https://www.animenewsnetwork.com/newsroom/rss.xml",
+      "status": "unconfirmed",
+      "enabled": false,
+      "notes": "未確認。"
+    },
+    {
+      "id": "bbc-health",
+      "genreId": "health",
+      "name": "BBC Health",
+      "url": "https://feeds.bbci.co.uk/news/health/rss.xml",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。"
+    },
+    {
+      "id": "bbc-education",
+      "genreId": "education",
+      "name": "BBC Education & Family",
+      "url": "https://feeds.bbci.co.uk/news/education/rss.xml",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。教育寄り。"
+    },
+    {
+      "id": "guardian-food",
+      "genreId": "food",
+      "name": "The Guardian Food",
+      "url": "https://www.theguardian.com/food/rss",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。"
+    },
+    {
+      "id": "railway-gazette",
+      "genreId": "rail",
+      "name": "Railway Gazette",
+      "url": "https://www.railwaygazette.com/rss",
+      "status": "unconfirmed",
+      "enabled": false,
+      "notes": "未確認。国内鉄道メディアの規約確認後に差し替え推奨。"
+    },
+    {
+      "id": "guardian-cars",
+      "genreId": "vehicles",
+      "name": "The Guardian Cars",
+      "url": "https://www.theguardian.com/technology/autos/rss",
+      "status": "unconfirmed",
+      "enabled": false,
+      "notes": "未確認。URL変更の可能性あり。"
+    },
+    {
+      "id": "national-geographic-animals",
+      "genreId": "animals",
+      "name": "例: 動物系RSS",
+      "url": "",
+      "status": "unconfirmed",
+      "enabled": false,
+      "notes": "未確認。WWFや博物館の公開RSSを後日追加。"
+    },
+    {
+      "id": "smithsonian-history",
+      "genreId": "history",
+      "name": "Smithsonian Magazine",
+      "url": "https://www.smithsonianmag.com/rss/history/",
+      "status": "unconfirmed",
+      "enabled": false,
+      "notes": "未確認。"
+    },
+    {
+      "id": "biwako-local",
+      "genreId": "local",
+      "name": "例: 滋賀・守山の地域RSS",
+      "url": "",
+      "status": "unconfirmed",
+      "enabled": false,
+      "notes": "未確認。市の広報RSSや地域紙の許可が取れたものだけ追加する。ダミー記事で当面カバー。"
+    },
+    {
+      "id": "guardian-film",
+      "genreId": "anime",
+      "name": "The Guardian Film",
+      "url": "https://www.theguardian.com/film/rss",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "映画中心。アニメは別フィード検討。"
+    },
+    {
+      "id": "guardian-games",
+      "genreId": "games",
+      "name": "The Guardian Games",
+      "url": "https://www.theguardian.com/games/rss",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。"
+    },
+    {
+      "id": "guardian-music",
+      "genreId": "music",
+      "name": "The Guardian Music",
+      "url": "https://www.theguardian.com/music/rss",
+      "status": "confirmed",
+      "enabled": true,
+      "notes": "英語。ヒップホップ記事も混ざる。"
+    }
+  ]
+}

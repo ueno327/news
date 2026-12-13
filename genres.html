@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="多角新聞のジャンル一覧。社会から地元・守山まで、多様な入口を用意しています。" />
+    <title>ジャンル一覧｜多角新聞</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <div class="paper-sheet">
+        <header class="site-header">
+          <nav class="top-nav" aria-label="メインメニュー">
+            <a href="index.html">一面</a>
+            <a href="genres.html" aria-current="page">ジャンル一覧</a>
+            <a href="about.html">このサイトについて</a>
+          </nav>
+          <div class="masthead">
+            <p class="masthead__name" id="site-name"><a href="index.html">多角新聞</a></p>
+            <p class="masthead__tagline" id="site-tagline">おすすめの外側へ、毎日すこしだけ。</p>
+          </div>
+          <div class="issue-bar">
+            <span id="issue-date">——</span>
+            <span class="issue-bar__number" id="issue-number">第—号</span>
+          </div>
+        </header>
+
+        <main class="site-main">
+          <h1 class="section-title">ジャンル一覧</h1>
+          <p class="front-note">
+            ふだん開かない分野から入ってみてください。各ジャンルページの先頭には「まずはここから」の短い基礎知識があります。
+          </p>
+          <div id="genre-grid" class="genre-grid" aria-live="polite">
+            <div class="status-box">ジャンルを読み込み中…</div>
+          </div>
+        </main>
+
+        <footer class="site-footer">
+          <p>ジャンルは今後も追加・調整できます（data/genres.json）。</p>
+        </footer>
+      </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/genres.js"></script>
+  </body>
+</html>
