@@ -7,13 +7,11 @@
     <title>記事｜多角新聞</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body>
+  <body data-page="article">
     <div class="site-shell">
       <div class="paper-sheet">
         <header class="site-header">
-          <nav class="top-nav" aria-label="メインメニュー">
-            <a href="index.html">一面</a>
-            <a href="genres.html">ジャンル一覧</a>
+          <nav class="top-nav" aria-label="サブメニュー">
             <a href="about.html">このサイトについて</a>
           </nav>
           <div class="masthead">
@@ -43,6 +41,11 @@
           <p>本文全文は掲載していません。必ず出典元で内容を確認してください。</p>
         </footer>
       </div>
+
+      <aside class="side-rail" aria-label="主要ナビ">
+        <a class="side-rail__btn side-rail__btn--front" href="index.html" data-nav="front">一面</a>
+        <a class="side-rail__btn side-rail__btn--genres" href="genres.html" data-nav="genres">ジャンル別</a>
+      </aside>
     </div>
 
     <script src="js/utils.js"></script>

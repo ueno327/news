@@ -223,6 +223,23 @@
     container.innerHTML = `<div class="status-box${isError ? " status-box--error" : ""}">${escapeHtml(message)}</div>`;
   }
 
+  function markSideNav() {
+    const page = document.body.getAttribute("data-page") || "";
+    const map = {
+      front: "front",
+      genres: "genres",
+      genre: "genres",
+    };
+    const active = map[page];
+    document.querySelectorAll(".side-rail__btn[data-nav]").forEach((btn) => {
+      if (active && btn.getAttribute("data-nav") === active) {
+        btn.setAttribute("aria-current", "page");
+      } else {
+        btn.removeAttribute("aria-current");
+      }
+    });
+  }
+
   global.Takaku = {
     loadSiteData,
     fetchJson,
@@ -235,5 +252,6 @@
     buildFrontPageArticles,
     renderMasthead,
     showStatus,
+    markSideNav,
   };
 })(window);

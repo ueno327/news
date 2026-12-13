@@ -44,6 +44,7 @@
   }
 
   async function init() {
+    window.Takaku.markSideNav();
     const root = document.getElementById("article-root");
     const relatedRoot = document.getElementById("related-root");
     const articleId = getQueryParam("id");

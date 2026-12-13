@@ -4,9 +4,10 @@
 (function () {
   "use strict";
 
-  const { loadSiteData, escapeHtml, renderMasthead, showStatus } = window.Takaku;
+  const { loadSiteData, escapeHtml, renderMasthead, showStatus, markSideNav } = window.Takaku;
 
   async function init() {
+    markSideNav();
     const root = document.getElementById("genre-grid");
     try {
       const data = await loadSiteData();
@@ -23,9 +24,11 @@
           const count = counts[genre.id] || 0;
           return `
             <a class="genre-tile" href="genre.html?id=${encodeURIComponent(genre.id)}">
-              <span class="genre-label" style="color:${escapeHtml(genre.color)}; border-color:${escapeHtml(genre.color)}">GENRE</span>
+              <div class="genre-tile__meta">
+                <span class="genre-label" style="color:${escapeHtml(genre.color)}; border-color:${escapeHtml(genre.color)}">GENRE</span>
+                <p class="genre-tile__count">${count}本の記事</p>
+              </div>
               <p class="genre-tile__name">${escapeHtml(genre.name)}</p>
-              <p class="genre-tile__count">${count}本の記事</p>
             </a>
           `;
         })

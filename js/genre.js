@@ -31,6 +31,7 @@
   }
 
   async function init() {
+    window.Takaku.markSideNav();
     const introRoot = document.getElementById("genre-intro");
     const listRoot = document.getElementById("genre-articles");
     const titleEl = document.getElementById("genre-title");
