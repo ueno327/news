@@ -190,14 +190,13 @@
       if (!added) break;
     }
 
-    // サイズ割当（ヒーロー横の2列空きに収まるよう最初は span2 を置く）
+    // サイズ割当（新聞らしい大小混在。空きマスが出てもよい）
     return picked.map((article, index) => {
-      let size = "medium";
+      let size = article.size || "medium";
       if (index === 0) size = "hero";
-      else if (index === 1 || index === 2) size = "medium";
-      else if (index === 3 || index === 4) size = "large";
+      else if (index === 1 || index === 2) size = "large";
       else if (index % 5 === 0) size = "small";
-      else size = index % 2 === 0 ? "medium" : "small";
+      else if (!article.size) size = index % 2 === 0 ? "medium" : "small";
       return { ...article, size };
     });
   }
