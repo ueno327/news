@@ -175,6 +175,20 @@ function cleanWikiExtract(text) {
     .trim();
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Wikimedia は短時間の連続アクセスに 429 を返すので、間隔をあけて再試行する
+async function fetchWikiJson(url) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    await sleep(attempt === 0 ? 400 : 3000 * attempt);
+    try {
+      return await fetchJson(url);
+    } catch (error) {
+      if (!String(error.message).includes("429") || attempt === 3) throw error;
+    }
+  }
+}
+
 async function fetchJson(url) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
@@ -204,7 +218,7 @@ async function fetchKnowledge(topicsData, now) {
     for (let k = 0; k < count; k++) {
       const title = titles[(day * count + k) % titles.length];
       try {
-        const data = await fetchJson(
+        const data = await fetchWikiJson(
           `https://ja.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`
         );
         if (data.type !== "standard" || !data.extract) throw new Error(`type=${data.type}`);
@@ -286,9 +300,11 @@ async function main() {
   const allowedFeedIds = new Set(enabledFeeds.map((f) => f.id));
   allowedFeedIds.add("wikipedia");
 
+  const knowledgeTitles = new Set(Object.values(topicsData.topics || {}).flat());
   const byId = new Map();
   for (const article of existing.articles || []) {
     if (article.demo || !allowedFeedIds.has(article.feedId)) continue;
+    if (article.kind === "knowledge" && !knowledgeTitles.has(article.title)) continue;
     byId.set(article.id, article);
   }
   for (const article of collected) {

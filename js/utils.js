@@ -254,10 +254,29 @@
       }
     }
 
-    return picked.map((article, index) => ({
-      ...article,
-      size: sizePool[index],
-    }));
+    // 高さは細かい行単位（CSS の grid-auto-rows）で毎回ばらつかせ、段の境目を揃えない
+    const ROW_RANGE = {
+      hero: [10, 14],
+      large: [9, 13],
+      tall: [10, 15],
+      "tall-slim": [9, 14],
+      wide: [5, 8],
+      medium: [5, 9],
+      compact: [6, 9],
+      small: [5, 8],
+    };
+    let prevRows = 0;
+    return picked.map((article, index) => {
+      const size = sizePool[index];
+      const [min, max] = ROW_RANGE[size] || [6, 9];
+      let rows = min + Math.floor(nextRand() * (max - min + 1));
+      // 長い見出しが切れないよう、見出しの長さ（半角は0.5文字換算）に応じて高さを足す
+      const titleWeight = Array.from(article.title || "").reduce((n, ch) => n + (ch.charCodeAt(0) < 128 ? 0.5 : 1), 0);
+      rows += titleWeight > 60 ? 4 : titleWeight > 42 ? 3 : titleWeight > 28 ? 1 : 0;
+      if (rows === prevRows) rows = rows < max ? rows + 1 : rows - 1;
+      prevRows = rows;
+      return { ...article, size, rows };
+    });
   }
 
   function setText(id, text) {
