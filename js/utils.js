@@ -207,9 +207,6 @@
   }
 
   function renderMasthead(meta) {
-    const name = document.getElementById("site-name");
-    if (name) name.textContent = meta.siteName || "多角新聞";
-
     const tagline = document.getElementById("site-tagline");
     if (tagline) tagline.textContent = meta.tagline || "";
 
