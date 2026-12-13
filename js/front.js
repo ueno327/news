@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  const { loadSiteData, buildFrontPageArticles, formatShortDate, escapeHtml, renderMasthead, showStatus, markSideNav } =
+  const { loadSiteData, buildFrontPageArticles, formatShortDate, escapeHtml, renderMasthead, showStatus, markSideNav, kindBadgeHtml } =
     window.Takaku;
 
   function renderCard(article, genre) {
@@ -16,6 +16,7 @@
       <a class="article-card article-card--${escapeHtml(size)}" href="article.html?id=${encodeURIComponent(article.id)}">
         <div class="article-card__meta">
           <span class="genre-label" style="color:${escapeHtml(color)}; border-color:${escapeHtml(color)}">${escapeHtml(genreName)}</span>
+          ${kindBadgeHtml(article)}
           <span>${escapeHtml(formatShortDate(article.publishedAt))}</span>
           <span>${escapeHtml(article.source || "")}</span>
         </div>

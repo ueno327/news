@@ -156,8 +156,13 @@
       byGenre.get(article.genreId).push(article);
     }
 
+    // ニュースがあるジャンルはニュースを先に、なければ「知識」カードを出す
     for (const list of byGenre.values()) {
-      list.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+      list.sort(
+        (a, b) =>
+          (a.kind === "knowledge") - (b.kind === "knowledge") ||
+          new Date(b.publishedAt) - new Date(a.publishedAt)
+      );
     }
 
     const genreIds = Array.from(byGenre.keys()).sort();
@@ -261,13 +266,29 @@
   }
 
   function renderMasthead(meta) {
-    const tagline = document.getElementById("site-tagline");
-    if (tagline) tagline.textContent = meta.tagline || "";
-
     const issue = computeIssueNumber(meta);
     setText("issue-number", `第${issue}号`);
     setText("issue-date", formatDateJa(meta.updatedAt || new Date().toISOString()));
     markSideNav();
+  }
+
+  function isKnowledge(article) {
+    return article.kind === "knowledge";
+  }
+
+  function kindBadgeHtml(article) {
+    return isKnowledge(article) ? `<span class="kind-badge">知識</span>` : "";
+  }
+
+  function licenseNoteHtml(article) {
+    if (isKnowledge(article)) {
+      return `${escapeHtml(article.attribution || "Wikipedia日本語版より一部抜粋")}。ライセンス：<a href="${escapeHtml(article.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.license)}</a>`;
+    }
+    if (!article.license) return "";
+    const terms = article.termsUrl
+      ? `（<a href="${escapeHtml(article.termsUrl)}" target="_blank" rel="noopener noreferrer">利用条件</a>）`
+      : "";
+    return `${escapeHtml(article.license)}${terms}`;
   }
 
   function showStatus(container, message, isError) {
@@ -305,5 +326,8 @@
     renderMasthead,
     showStatus,
     markSideNav,
+    isKnowledge,
+    kindBadgeHtml,
+    licenseNoteHtml,
   };
 })(window);

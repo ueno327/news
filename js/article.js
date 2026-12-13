@@ -12,6 +12,9 @@
     findRelatedArticles,
     renderMasthead,
     showStatus,
+    isKnowledge,
+    kindBadgeHtml,
+    licenseNoteHtml,
   } = window.Takaku;
 
   function renderRelated(items, genreMap) {
@@ -67,24 +70,33 @@
 
       const genre = data.genreMap[article.genreId];
       const color = genre ? genre.color : "#666";
+      const knowledge = isKnowledge(article);
+      const license = licenseNoteHtml(article);
       document.title = `${article.title}｜${data.meta.siteName}`;
 
       root.innerHTML = `
         <div class="article-page__kicker">
           <span class="genre-label" style="color:${escapeHtml(color)}; border-color:${escapeHtml(color)}">${escapeHtml(genre ? genre.name : article.genreId)}</span>
+          ${kindBadgeHtml(article)}
           <time datetime="${escapeHtml(article.publishedAt)}">${escapeHtml(formatDateJa(article.publishedAt))}</time>
         </div>
         <h1 class="article-page__title">${escapeHtml(article.title)}</h1>
         <aside class="source-box" aria-label="出典">
           <p class="source-box__label">出典</p>
           <p class="source-box__name">${escapeHtml(article.source || "不明")}</p>
+          <p class="source-box__url"><a href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.sourceUrl)}</a></p>
+          ${license ? `<p class="source-box__license">${license}</p>` : ""}
         </aside>
         <p class="article-page__summary">${escapeHtml(article.summary || "説明文はありません。")}</p>
         <div class="article-page__actions">
-          <a class="button" href="${escapeHtml(article.sourceUrl)}" rel="noopener noreferrer" target="_blank">元の記事を読む</a>
+          <a class="button" href="${escapeHtml(article.sourceUrl)}" rel="noopener noreferrer" target="_blank">${knowledge ? "Wikipediaで続きを読む" : "元の記事を読む"}</a>
           <a class="button button--ghost" href="genre.html?id=${encodeURIComponent(article.genreId)}">同じジャンルを見る</a>
         </div>
-        <p class="front-note">このサイトでは著作権保護のため本文全文は掲載していません。詳細は出典元のページで確認してください。</p>
+        <p class="front-note">${
+          knowledge
+            ? "この「知識」カードはWikipedia記事の冒頭を短く抜粋したものです。正確な内容や最新の情報は元の記事で確かめてください。"
+            : "このサイトでは本文全文は掲載していません。詳細は出典元のページで確認してください。"
+        }</p>
       `;
 
       const related = findRelatedArticles(article, data.articles, 5);

@@ -12,6 +12,7 @@
     escapeHtml,
     renderMasthead,
     showStatus,
+    kindBadgeHtml,
   } = window.Takaku;
 
   function renderIntro(genre) {
@@ -62,7 +63,7 @@
 
       const articles = data.articles.filter((a) => a.genreId === genreId);
       if (!articles.length) {
-        showStatus(listRoot, "このジャンルの記事はまだありません。RSS取得後に増えていきます。", false);
+        showStatus(listRoot, "このジャンルの記事はまだありません。毎朝の更新で増えていきます。", false);
         return;
       }
 
@@ -73,7 +74,7 @@
               (article) => `
             <li>
               <a href="article.html?id=${encodeURIComponent(article.id)}">
-                <span>${escapeHtml(formatShortDate(article.publishedAt))} ／ ${escapeHtml(article.source || "")}</span>
+                <span>${kindBadgeHtml(article)}${escapeHtml(formatShortDate(article.publishedAt))} ／ ${escapeHtml(article.source || "")}</span>
                 <p class="article-list__title">${escapeHtml(article.title)}</p>
               </a>
             </li>

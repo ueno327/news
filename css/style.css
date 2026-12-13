@@ -163,13 +163,6 @@ button,
   border-bottom-color: var(--ink);
 }
 
-.header-tagline {
-  margin: 0 0 0.55rem;
-  font-size: 0.95rem;
-  color: var(--ink-soft);
-  letter-spacing: 0.06em;
-}
-
 .issue-bar {
   display: flex;
   flex-wrap: wrap;
@@ -804,4 +797,46 @@ button,
   .article-page__actions .button--ghost {
     width: 100%;
   }
+}
+
+.kind-badge {
+  display: inline-block;
+  padding: 0.05em 0.45em;
+  margin-right: 0.35em;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.78em;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+
+.source-box__url,
+.source-box__license {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.source-box__url a,
+.source-box__license a {
+  color: inherit;
+}
+
+.source-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.source-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.6;
+}
+
+.source-list span {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
 }

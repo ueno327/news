@@ -1,6 +1,7 @@
 /**
- * RSS を取得して data/articles.json を更新する（Node.js 18+）
- * - 有料APIなし
+ * RSS と Wikipedia の要約を取得して data/articles.json を更新する（Node.js 18+）
+ * - 有料APIなし・APIキーなし
+ * - 利用条件を確認したフィード（feeds.json の status:"confirmed" かつ enabled:true）だけ取得
  * - フィード単位で失敗しても全体は続行
  * - 古い記事は retentionDays で削除
  *
@@ -15,7 +16,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "data");
 
-const USER_AGENT = "TakakuShimbunBot/1.0 (+https://github.com/; educational ASEP project)";
+// Wikimedia の API は連絡先入りの User-Agent を求めている。ブラウザを装わない。
+const USER_AGENT = "TakakuShimbunBot/1.0 (educational high school project; https://github.com/)";
+const WIKI_LICENSE = "CC BY-SA 4.0";
+const WIKI_LICENSE_URL = "https://creativecommons.org/licenses/by-sa/4.0/deed.ja";
+const KNOWLEDGE_PER_GENRE_PER_DAY = 3;
 
 function stripHtml(text) {
   let value = String(text || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1");
@@ -105,13 +110,6 @@ function makeId(feedId, link) {
   return `${feedId}-${hash}`;
 }
 
-function pickSize(index) {
-  if (index === 0) return "hero";
-  if (index < 3) return "large";
-  if (index % 4 === 0) return "small";
-  return "medium";
-}
-
 async function readJson(filePath, fallback) {
   try {
     const text = await fs.readFile(filePath, "utf8");
@@ -132,21 +130,120 @@ async function fetchFeed(feed) {
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
-    const xml = await response.text();
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const head = new TextDecoder("latin1").decode(bytes.slice(0, 200));
+    const declared =
+      head.match(/encoding=["']([\w-]+)["']/i)?.[1] ||
+      (response.headers.get("content-type") || "").match(/charset=([\w-]+)/i)?.[1] ||
+      "utf-8";
+    let xml;
+    try {
+      xml = new TextDecoder(declared.toLowerCase()).decode(bytes);
+    } catch {
+      xml = new TextDecoder("utf-8").decode(bytes);
+    }
     return parseRssItems(xml);
   } finally {
     clearTimeout(timer);
   }
 }
 
+function routeGenre(feed, title) {
+  for (const route of feed.routes || []) {
+    if ((route.keywords || []).some((word) => title.includes(word))) return route.genreId;
+  }
+  return feed.genreId;
+}
+
+function trimSummary(text, max) {
+  const value = String(text || "").trim();
+  if (value.length <= max) return value;
+  const cut = value.slice(0, max);
+  const lastStop = Math.max(cut.lastIndexOf("。"), cut.lastIndexOf(". "));
+  return (lastStop > max * 0.5 ? cut.slice(0, lastStop + 1) : cut) + "…";
+}
+
+// REST API の extract は読み・注記の括弧を落とすため、空白や読点が残る
+function cleanWikiExtract(text) {
+  return String(text || "")
+    .replace(/（[\s、，,]*）/g, "")
+    .replace(/（[\s、，,]+/g, "（")
+    .replace(/[\s、，,]+）/g, "）")
+    .replace(/、{2,}/g, "、")
+    .replace(/([^\x00-\x7F])\s+(?=[^\x00-\x7F])/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+async function fetchJson(url) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(url, {
+      headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function dayIndexJst(date) {
+  return Math.floor((date.getTime() + 9 * 60 * 60 * 1000) / (24 * 60 * 60 * 1000));
+}
+
+async function fetchKnowledge(topicsData, now) {
+  const day = dayIndexJst(now);
+  const collected = [];
+  const report = [];
+  for (const [genreId, titles] of Object.entries(topicsData.topics || {})) {
+    if (!titles.length) continue;
+    const count = Math.min(KNOWLEDGE_PER_GENRE_PER_DAY, titles.length);
+    for (let k = 0; k < count; k++) {
+      const title = titles[(day * count + k) % titles.length];
+      try {
+        const data = await fetchJson(
+          `https://ja.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`
+        );
+        if (data.type !== "standard" || !data.extract) throw new Error(`type=${data.type}`);
+        const pageUrl = data.content_urls?.desktop?.page || `https://ja.wikipedia.org/wiki/${encodeURIComponent(title)}`;
+        collected.push({
+          id: `wiki-${createHash("sha256").update(data.title).digest("hex").slice(0, 12)}`,
+          kind: "knowledge",
+          title: data.title,
+          genreId,
+          source: "Wikipedia日本語版",
+          sourceUrl: pageUrl,
+          publishedAt: now.toISOString(),
+          summary: trimSummary(cleanWikiExtract(data.extract), 220),
+          license: WIKI_LICENSE,
+          licenseUrl: WIKI_LICENSE_URL,
+          attribution: `Wikipedia日本語版「${data.title}」の冒頭を一部抜粋`,
+          feedId: "wikipedia",
+        });
+      } catch (error) {
+        report.push({ id: `wikipedia:${title}`, ok: false, error: String(error.message || error) });
+        console.warn(`[fail] wikipedia ${title}: ${error.message || error}`);
+      }
+    }
+  }
+  report.unshift({ id: "wikipedia", ok: true, count: collected.length });
+  console.log(`[ok] wikipedia: ${collected.length} items`);
+  return { collected, report };
+}
+
 async function main() {
   const feedsData = await readJson(path.join(DATA_DIR, "feeds.json"), { feeds: [] });
+  const topicsData = await readJson(path.join(DATA_DIR, "knowledge-topics.json"), { topics: {} });
   const meta = await readJson(path.join(DATA_DIR, "meta.json"), {
     retentionDays: 7,
-    launchDate: "2026-04-01",
+    launchDate: "2026-12-13",
     issueNumber: 1,
   });
   const existing = await readJson(path.join(DATA_DIR, "articles.json"), { articles: [] });
+  const now = new Date();
 
   const enabledFeeds = (feedsData.feeds || []).filter(
     (f) => f.enabled && f.status === "confirmed" && f.url
@@ -157,18 +254,19 @@ async function main() {
 
   for (const feed of enabledFeeds) {
     try {
-      const items = await fetchFeed(feed);
-      const mapped = items.slice(0, 12).map((item, index) => ({
+      const exclude = feed.excludeKeywords || [];
+      const items = (await fetchFeed(feed)).filter((item) => !exclude.some((word) => item.title.includes(word)));
+      const mapped = items.slice(0, 12).map((item) => ({
         id: makeId(feed.id, item.link),
+        kind: "news",
         title: item.title.slice(0, 200),
-        genreId: feed.genreId,
+        genreId: routeGenre(feed, item.title),
         source: feed.name,
         sourceUrl: item.link,
         publishedAt: toIsoDate(item.publishedAt),
-        summary: (item.summary || "").slice(0, 280),
-        featured: index === 0,
-        size: pickSize(index),
-        demo: false,
+        summary: trimSummary(item.summary, 200),
+        license: feed.license || "",
+        termsUrl: feed.termsUrl || "",
         feedId: feed.id,
       }));
       collected.push(...mapped);
@@ -180,61 +278,49 @@ async function main() {
     }
   }
 
-  const byId = new Map();
+  const knowledge = await fetchKnowledge(topicsData, now);
+  collected.push(...knowledge.collected);
+  report.push(...knowledge.report);
 
-  // 既存（デモ含む）をいったん載せる
+  // 現在も利用可として登録されている取得元の記事だけ残す（規約上外したものは次回で消える）
+  const allowedFeedIds = new Set(enabledFeeds.map((f) => f.id));
+  allowedFeedIds.add("wikipedia");
+
+  const byId = new Map();
   for (const article of existing.articles || []) {
+    if (article.demo || !allowedFeedIds.has(article.feedId)) continue;
     byId.set(article.id, article);
   }
-
-  // 新規取得で上書き
   for (const article of collected) {
     byId.set(article.id, article);
   }
 
   const retentionDays = meta.retentionDays || 7;
-  const cutoff = Date.now() - retentionDays * 24 * 60 * 60 * 1000;
+  const cutoff = now.getTime() - retentionDays * 24 * 60 * 60 * 1000;
 
-  let articles = Array.from(byId.values()).filter((article) => {
+  const articles = Array.from(byId.values()).filter((article) => {
     const t = new Date(article.publishedAt).getTime();
-    if (Number.isNaN(t)) return true;
-    // デモ記事は実データがまだ少ないジャンルの穴埋めとして残す
-    if (article.demo) return true;
-    return t >= cutoff;
+    return !Number.isNaN(t) && t >= cutoff;
   });
-
-  const realCount = articles.filter((a) => !a.demo).length;
-  if (realCount >= 20) {
-    // 実データが十分ならデモは外す（ただしデモ専用ジャンルが空になる場合は残す）
-    const genresWithReal = new Set(articles.filter((a) => !a.demo).map((a) => a.genreId));
-    articles = articles.filter((a) => !a.demo || !genresWithReal.has(a.genreId));
-  }
-
   articles.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
 
-  const now = new Date();
-  // 日本時間の日付で号数を更新（起動日からの日数）
-  const launch = new Date(meta.launchDate || "2026-04-01T00:00:00+09:00");
-  const issueNumber = Math.max(1, Math.floor((now - launch) / (24 * 60 * 60 * 1000)) + 1);
+  const launch = new Date(`${meta.launchDate || "2026-12-13"}T00:00:00+09:00`);
+  const issueNumber = Math.max(1, dayIndexJst(now) - dayIndexJst(launch) + 1);
 
   const payload = {
     generatedAt: now.toISOString(),
     fetchReport: report,
     articles,
   };
-
   await fs.writeFile(path.join(DATA_DIR, "articles.json"), JSON.stringify(payload, null, 2) + "\n", "utf8");
 
-  const nextMeta = {
-    ...meta,
-    updatedAt: now.toISOString(),
-    issueNumber,
-  };
+  const { tagline, ...restMeta } = meta;
+  const nextMeta = { ...restMeta, updatedAt: now.toISOString(), issueNumber };
   await fs.writeFile(path.join(DATA_DIR, "meta.json"), JSON.stringify(nextMeta, null, 2) + "\n", "utf8");
 
   const ok = report.filter((r) => r.ok).length;
   const fail = report.filter((r) => !r.ok).length;
-  console.log(`Done. feeds ok=${ok} fail=${fail} articles=${articles.length} issue=${issueNumber}`);
+  console.log(`Done. sources ok=${ok} fail=${fail} articles=${articles.length} issue=${issueNumber}`);
 }
 
 main().catch((error) => {

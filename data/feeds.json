@@ -1,284 +1,310 @@
 {
-  "notes": "利用規約で見出し・リンクの掲載可否を確認できたものだけ enabled:true にしています。未確認のものは取得しません。朝日新聞RSSは転載禁止のため候補からも除外しています。",
+  "notes": "利用条件を確認し、見出し・短い説明・リンクの掲載が認められているものだけ enabled:true にしています。status は confirmed（使用可）/ rejected（規約上不可）/ unconfirmed（未確認）。確認日: 2026-12-13。",
   "feeds": [
     {
-      "id": "nhk-social",
-      "genreId": "society",
-      "name": "NHK NEWS WEB（社会）",
-      "url": "https://www.nhk.or.jp/rss/news/cat1.xml",
+      "id": "nasa-news",
+      "genreId": "space",
+      "name": "NASA（News Releases）",
+      "url": "https://www.nasa.gov/news-release/feed/",
       "status": "confirmed",
       "enabled": true,
-      "notes": "見出し・リンク・短い説明の掲載を想定。全文転載はしない。"
+      "license": "米国政府著作物（パブリックドメイン）。出典表示：NASA",
+      "termsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "notes": "英語。教育・情報目的での利用可。NASAによる推奨と誤解させない。"
     },
     {
-      "id": "nhk-international",
-      "genreId": "world",
-      "name": "NHK NEWS WEB（国際）",
-      "url": "https://www.nhk.or.jp/rss/news/cat6.xml",
+      "id": "nasa-iotd",
+      "genreId": "space",
+      "name": "NASA（Image of the Day）",
+      "url": "https://www.nasa.gov/feeds/iotd-feed/",
       "status": "confirmed",
       "enabled": true,
-      "notes": ""
+      "license": "米国政府著作物（パブリックドメイン）。出典表示：NASA",
+      "termsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "notes": "英語。画像は表示せず見出しとリンクのみ。"
     },
     {
-      "id": "nhk-politics",
-      "genreId": "politics",
-      "name": "NHK NEWS WEB（政治）",
-      "url": "https://www.nhk.or.jp/rss/news/cat4.xml",
-      "status": "confirmed",
-      "enabled": true,
-      "notes": ""
-    },
-    {
-      "id": "nhk-economy",
-      "genreId": "economy",
-      "name": "NHK NEWS WEB（経済）",
-      "url": "https://www.nhk.or.jp/rss/news/cat5.xml",
-      "status": "confirmed",
-      "enabled": true,
-      "notes": ""
-    },
-    {
-      "id": "nhk-science",
+      "id": "nasa-science",
       "genreId": "science",
-      "name": "NHK NEWS WEB（科学・医療）",
-      "url": "https://www.nhk.or.jp/rss/news/cat3.xml",
+      "name": "NASA Science",
+      "url": "https://science.nasa.gov/feed/",
       "status": "confirmed",
       "enabled": true,
-      "notes": "科学・医療系。医療ジャンルにも振り分け可能。"
-    },
-    {
-      "id": "nasa-breaking",
-      "genreId": "space",
-      "name": "NASA Breaking News",
-      "url": "https://www.nasa.gov/rss/dyn/breaking_news.rss",
-      "status": "confirmed",
-      "enabled": true,
-      "notes": "英語。見出しとリンクのみ掲載。"
-    },
-    {
-      "id": "nasa-image",
-      "genreId": "space",
-      "name": "NASA Image of the Day",
-      "url": "https://www.nasa.gov/rss/dyn/lg_image_of_the_day.rss",
-      "status": "confirmed",
-      "enabled": true,
+      "license": "米国政府著作物（パブリックドメイン）。出典表示：NASA",
+      "termsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "notes": "英語。"
     },
     {
-      "id": "bbc-science",
-      "genreId": "science",
-      "name": "BBC Science & Environment",
-      "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
-      "status": "confirmed",
-      "enabled": true,
-      "notes": "英語。BBCは個人・非商用の見出しリンク利用が一般的に認められやすいが、利用時は最新のTermsを再確認すること。"
-    },
-    {
-      "id": "bbc-world",
-      "genreId": "world",
-      "name": "BBC World",
-      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-      "status": "confirmed",
-      "enabled": true,
-      "notes": "英語。"
-    },
-    {
-      "id": "guardian-environment",
+      "id": "nasa-earth-observatory",
       "genreId": "environment",
-      "name": "The Guardian Environment",
-      "url": "https://www.theguardian.com/environment/rss",
+      "name": "NASA Earth Observatory",
+      "url": "https://earthobservatory.nasa.gov/feeds/earth-observatory.rss",
       "status": "confirmed",
       "enabled": true,
-      "notes": "英語。GuardianはオープンなRSSを提供。"
+      "license": "米国政府著作物（パブリックドメイン）。出典表示：NASA Earth Observatory",
+      "termsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "notes": "英語。地球環境・気候。"
     },
     {
-      "id": "guardian-tech",
-      "genreId": "tech",
-      "name": "The Guardian Technology",
-      "url": "https://www.theguardian.com/uk/technology/rss",
+      "id": "nsf-news",
+      "genreId": "science",
+      "name": "U.S. National Science Foundation",
+      "url": "https://www.nsf.gov/rss/rss_www_news.xml",
       "status": "confirmed",
       "enabled": true,
-      "notes": "英語。"
+      "license": "米国政府著作物（本文はパブリックドメイン）。Courtesy: U.S. National Science Foundation",
+      "termsUrl": "https://www.nsf.gov/policies/digital",
+      "notes": "英語。画像は許可制のため使わない。"
     },
     {
-      "id": "guardian-culture",
-      "genreId": "culture",
-      "name": "The Guardian Culture",
-      "url": "https://www.theguardian.com/uk/culture/rss",
+      "id": "noaa-news",
+      "genreId": "environment",
+      "name": "NOAA（米国海洋大気庁）",
+      "url": "https://www.noaa.gov/rss.xml",
       "status": "confirmed",
       "enabled": true,
-      "notes": "英語。"
+      "license": "米国政府著作物（パブリックドメイン）。出典表示：NOAA",
+      "termsUrl": "https://www.usa.gov/government-copyright",
+      "notes": "英語。海・天気・生き物。"
     },
     {
-      "id": "guardian-sport",
-      "genreId": "sports",
-      "name": "The Guardian Sport",
-      "url": "https://www.theguardian.com/uk/sport/rss",
-      "status": "confirmed",
-      "enabled": true,
-      "notes": "英語。"
-    },
-    {
-      "id": "guardian-fashion",
-      "genreId": "fashion",
-      "name": "The Guardian Fashion",
-      "url": "https://www.theguardian.com/fashion/rss",
-      "status": "confirmed",
-      "enabled": true,
-      "notes": "英語。"
-    },
-    {
-      "id": "nhl-news",
-      "genreId": "sports",
-      "name": "例: 追加スポーツRSS",
-      "url": "",
-      "status": "unconfirmed",
-      "enabled": false,
-      "notes": "未確認。国内スポーツ紙のRSSは規約確認後に追加。"
-    },
-    {
-      "id": "techcrunch",
-      "genreId": "tech",
-      "name": "TechCrunch",
-      "url": "https://techcrunch.com/feed/",
-      "status": "unconfirmed",
-      "enabled": false,
-      "notes": "未確認。利用規約の再確認が必要。"
-    },
-    {
-      "id": "polygon",
-      "genreId": "games",
-      "name": "Polygon",
-      "url": "https://www.polygon.com/rss/index.xml",
-      "status": "unconfirmed",
-      "enabled": false,
-      "notes": "未確認。"
-    },
-    {
-      "id": "pitchfork",
-      "genreId": "music",
-      "name": "Pitchfork",
-      "url": "https://pitchfork.com/feed/feed-news/rss",
-      "status": "unconfirmed",
-      "enabled": false,
-      "notes": "未確認。ヒップホップ含む音楽。"
-    },
-    {
-      "id": "rollingstone",
-      "genreId": "hiphop",
-      "name": "Rolling Stone Music",
-      "url": "https://www.rollingstone.com/music/music-news/feed/",
-      "status": "unconfirmed",
-      "enabled": false,
-      "notes": "未確認。"
-    },
-    {
-      "id": "ann-anime",
-      "genreId": "anime",
-      "name": "Anime News Network",
-      "url": "https://www.animenewsnetwork.com/newsroom/rss.xml",
-      "status": "unconfirmed",
-      "enabled": false,
-      "notes": "未確認。"
-    },
-    {
-      "id": "bbc-health",
+      "id": "mhlw-news",
       "genreId": "health",
-      "name": "BBC Health",
-      "url": "https://feeds.bbci.co.uk/news/health/rss.xml",
+      "name": "厚生労働省（新着情報）",
+      "url": "https://www.mhlw.go.jp/stf/news.rdf",
       "status": "confirmed",
       "enabled": true,
-      "notes": "英語。"
+      "license": "公共データ利用規約（第1.0版）PDL1.0。出典：厚生労働省ホームページ",
+      "termsUrl": "https://www.mhlw.go.jp/chosakuken/index.html",
+      "notes": "リンクフリー。",
+      "excludeKeywords": [
+        "採用",
+        "議事録",
+        "開催案内"
+      ]
     },
     {
-      "id": "bbc-education",
-      "genreId": "education",
-      "name": "BBC Education & Family",
-      "url": "https://feeds.bbci.co.uk/news/education/rss.xml",
-      "status": "confirmed",
-      "enabled": true,
-      "notes": "英語。教育寄り。"
-    },
-    {
-      "id": "guardian-food",
+      "id": "maff-press",
       "genreId": "food",
-      "name": "The Guardian Food",
-      "url": "https://www.theguardian.com/food/rss",
+      "name": "農林水産省（報道発表）",
+      "url": "https://www.maff.go.jp/j/press/rss.xml",
       "status": "confirmed",
       "enabled": true,
+      "license": "公共データ利用規約（第1.0版）PDL1.0。出典：農林水産省ウェブサイト",
+      "termsUrl": "https://www.maff.go.jp/j/use/link.html",
+      "notes": "リンク設定時はリンク元URLを問合せ窓口に知らせるよう依頼あり（公開後に連絡すること）。"
+    },
+    {
+      "id": "mlit-press",
+      "genreId": "society",
+      "name": "国土交通省（プレスリリース）",
+      "url": "https://www.mlit.go.jp/pressrelease.rdf",
+      "status": "confirmed",
+      "enabled": true,
+      "license": "公共データ利用規約（第1.0版）PDL1.0。出典：国土交通省ウェブサイト",
+      "termsUrl": "https://www.mlit.go.jp/link.html",
+      "notes": "見出しのキーワードで鉄道・乗り物に振り分け、それ以外は社会。リンクは新しいウィンドウで開く。",
+      "routes": [
+        {
+          "genreId": "rail",
+          "keywords": [
+            "鉄道",
+            "新幹線",
+            "列車",
+            "駅",
+            "JR",
+            "路線",
+            "リニア",
+            "線路",
+            "ダイヤ"
+          ]
+        },
+        {
+          "genreId": "vehicles",
+          "keywords": [
+            "自動車",
+            "車両",
+            "航空",
+            "空港",
+            "船",
+            "港湾",
+            "バス",
+            "タクシー",
+            "自転車",
+            "ドローン",
+            "運転",
+            "物流",
+            "トラック",
+            "道路",
+            "ETC",
+            "高速"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soumu-news",
+      "genreId": "politics",
+      "name": "総務省（新着情報）",
+      "url": "https://www.soumu.go.jp/news.rdf",
+      "status": "confirmed",
+      "enabled": true,
+      "license": "公共データ利用規約（第1.0版）PDL1.0。出典：総務省ホームページ",
+      "termsUrl": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
+      "notes": "選挙・地方自治・情報通信など。",
+      "excludeKeywords": [
+        "採用",
+        "非常勤",
+        "作業班",
+        "議事要旨",
+        "分科会",
+        "部会",
+        "研究会",
+        "開催案内"
+      ]
+    },
+    {
+      "id": "digital-news",
+      "genreId": "tech",
+      "name": "デジタル庁（ニュース）",
+      "url": "https://www.digital.go.jp/rss/news.xml",
+      "status": "confirmed",
+      "enabled": true,
+      "license": "公共データ利用規約（第1.0版）PDL1.0。出典：デジタル庁ウェブサイト",
+      "termsUrl": "https://www.digital.go.jp/copyright-policy",
+      "notes": ""
+    },
+    {
+      "id": "loc-news",
+      "genreId": "culture",
+      "name": "Library of Congress（米国議会図書館）News",
+      "url": "https://www.loc.gov/rss/pao/news.xml",
+      "status": "confirmed",
+      "enabled": true,
+      "license": "米国政府著作物（パブリックドメイン）。出典表示：Library of Congress",
+      "termsUrl": "https://www.usa.gov/government-copyright",
       "notes": "英語。"
     },
     {
-      "id": "railway-gazette",
-      "genreId": "rail",
-      "name": "Railway Gazette",
-      "url": "https://www.railwaygazette.com/rss",
-      "status": "unconfirmed",
-      "enabled": false,
-      "notes": "未確認。国内鉄道メディアの規約確認後に差し替え推奨。"
-    },
-    {
-      "id": "guardian-cars",
-      "genreId": "vehicles",
-      "name": "The Guardian Cars",
-      "url": "https://www.theguardian.com/technology/autos/rss",
-      "status": "unconfirmed",
-      "enabled": false,
-      "notes": "未確認。URL変更の可能性あり。"
-    },
-    {
-      "id": "national-geographic-animals",
-      "genreId": "animals",
-      "name": "例: 動物系RSS",
-      "url": "",
-      "status": "unconfirmed",
-      "enabled": false,
-      "notes": "未確認。WWFや博物館の公開RSSを後日追加。"
-    },
-    {
-      "id": "smithsonian-history",
-      "genreId": "history",
-      "name": "Smithsonian Magazine",
-      "url": "https://www.smithsonianmag.com/rss/history/",
-      "status": "unconfirmed",
-      "enabled": false,
-      "notes": "未確認。"
-    },
-    {
-      "id": "biwako-local",
-      "genreId": "local",
-      "name": "例: 滋賀・守山の地域RSS",
-      "url": "",
-      "status": "unconfirmed",
-      "enabled": false,
-      "notes": "未確認。市の広報RSSや地域紙の許可が取れたものだけ追加する。ダミー記事で当面カバー。"
-    },
-    {
-      "id": "guardian-film",
-      "genreId": "anime",
-      "name": "The Guardian Film",
-      "url": "https://www.theguardian.com/film/rss",
-      "status": "confirmed",
-      "enabled": true,
-      "notes": "映画中心。アニメは別フィード検討。"
-    },
-    {
-      "id": "guardian-games",
-      "genreId": "games",
-      "name": "The Guardian Games",
-      "url": "https://www.theguardian.com/games/rss",
-      "status": "confirmed",
-      "enabled": true,
-      "notes": "英語。"
-    },
-    {
-      "id": "guardian-music",
+      "id": "loc-music-blog",
       "genreId": "music",
-      "name": "The Guardian Music",
-      "url": "https://www.theguardian.com/music/rss",
+      "name": "Library of Congress「In the Muse」（音楽ブログ）",
+      "url": "https://blogs.loc.gov/music/feed/",
       "status": "confirmed",
       "enabled": true,
-      "notes": "英語。ヒップホップ記事も混ざる。"
+      "license": "職員執筆の本文は再利用可（著者と米国議会図書館を表示）",
+      "termsUrl": "https://blogs.loc.gov/about/",
+      "notes": "英語。ゲスト執筆の記事もあるため見出し・短い説明・リンクにとどめる。"
+    },
+    {
+      "id": "loc-history-blog",
+      "genreId": "history",
+      "name": "Library of Congress「Headlines & Heroes」（新聞史ブログ）",
+      "url": "https://blogs.loc.gov/headlinesandheroes/feed/",
+      "status": "confirmed",
+      "enabled": true,
+      "license": "職員執筆の本文は再利用可（著者と米国議会図書館を表示）",
+      "termsUrl": "https://blogs.loc.gov/about/",
+      "notes": "英語。"
+    },
+    {
+      "id": "nea-news",
+      "genreId": "culture",
+      "name": "National Endowment for the Arts（全米芸術基金）",
+      "url": "https://www.arts.gov/rss.xml",
+      "status": "confirmed",
+      "enabled": true,
+      "license": "米国政府著作物（パブリックドメイン）。第三者の画像等は使わない",
+      "termsUrl": "https://www.usa.gov/government-copyright",
+      "notes": "英語。"
+    },
+    {
+      "id": "meti-news",
+      "genreId": "economy",
+      "name": "経済産業省（ニュースリリース）",
+      "url": "https://www.meti.go.jp/ml_index_release_atom.xml",
+      "status": "confirmed",
+      "enabled": false,
+      "license": "公共データ利用規約（第1.0版）PDL1.0",
+      "termsUrl": "https://www.meti.go.jp/main/rules.html",
+      "notes": "規約上は利用可だが、自動取得（ボット）からのアクセスを拒否されるため無効。ブラウザを装っての取得はしない。"
+    },
+    {
+      "id": "asahi",
+      "genreId": "society",
+      "name": "朝日新聞",
+      "url": "",
+      "status": "rejected",
+      "enabled": false,
+      "notes": "RSSの転載禁止。"
+    },
+    {
+      "id": "nhk",
+      "genreId": "society",
+      "name": "NHK ONE ニュース",
+      "url": "",
+      "status": "rejected",
+      "enabled": false,
+      "termsUrl": "https://www.nhk.or.jp/rules/terms/2024-08-22/2024-08-22.pdf",
+      "notes": "インターネットサービス利用規約で転載・公衆送信など一切の二次利用を禁止。リンクのみ可。"
+    },
+    {
+      "id": "guardian",
+      "genreId": "world",
+      "name": "The Guardian",
+      "url": "",
+      "status": "rejected",
+      "enabled": false,
+      "termsUrl": "https://www.theguardian.com/help/terms-of-service",
+      "notes": "個人の非商用利用に限定、かつニュースの集約（aggregation）目的での利用を禁止。"
+    },
+    {
+      "id": "bbc",
+      "genreId": "world",
+      "name": "BBC News",
+      "url": "",
+      "status": "rejected",
+      "enabled": false,
+      "termsUrl": "https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content-for-my-business/",
+      "notes": "個人のサイトは条件付きで可だが、教育・非営利目的の利用は「事業利用」扱いで事前許可が必要。"
+    },
+    {
+      "id": "mext",
+      "genreId": "education",
+      "name": "文部科学省（新着情報RSS）",
+      "url": "",
+      "status": "rejected",
+      "enabled": false,
+      "termsUrl": "https://www.mext.go.jp/rss.html",
+      "notes": "RSSに基づくホームページ作成・再配布を営利・非営利問わず禁止。"
+    },
+    {
+      "id": "jaxa",
+      "genreId": "space",
+      "name": "JAXA（プレスリリース）",
+      "url": "",
+      "status": "rejected",
+      "enabled": false,
+      "termsUrl": "https://www.jaxa.jp/policy_j.html",
+      "notes": "引用等を除き、事前許可なしの複製・公衆送信は不可。"
+    },
+    {
+      "id": "cao",
+      "genreId": "politics",
+      "name": "内閣府（新着情報）",
+      "url": "https://www.cao.go.jp/rss/news.rdf",
+      "status": "unconfirmed",
+      "enabled": false,
+      "notes": "未確認。利用規約ページを確認できなかったため使わない。"
+    },
+    {
+      "id": "shiga-moriyama",
+      "genreId": "local",
+      "name": "滋賀県・守山市の公式サイト",
+      "url": "",
+      "status": "unconfirmed",
+      "enabled": false,
+      "notes": "未確認。公開RSSが見つからない。当面はWikipediaの知識記事で地元ジャンルを補う。"
     }
   ]
 }
