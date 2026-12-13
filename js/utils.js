@@ -161,13 +161,20 @@
     }
 
     const genreIds = Array.from(byGenre.keys()).sort();
-    // 日付シードで毎日並びを少し変える（同じ日は安定）
+    // 日付ごとのしっかりしたシードで毎日違う配置にする（同じ日は安定）
     const daySeed = new Date().toISOString().slice(0, 10);
-    let seed = 0;
-    for (let i = 0; i < daySeed.length; i += 1) seed += daySeed.charCodeAt(i);
+    let seed = 2166136261;
+    for (let i = 0; i < daySeed.length; i += 1) {
+      seed ^= daySeed.charCodeAt(i);
+      seed = Math.imul(seed, 16777619);
+    }
+    function nextRand() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
     for (let i = genreIds.length - 1; i > 0; i -= 1) {
-      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
-      const j = seed % (i + 1);
+      const j = Math.floor(nextRand() * (i + 1));
       [genreIds[i], genreIds[j]] = [genreIds[j], genreIds[i]];
     }
 
@@ -190,15 +197,62 @@
       if (!added) break;
     }
 
-    // サイズ割当（新聞らしい大小混在。空きマスが出てもよい）
-    return picked.map((article, index) => {
-      let size = article.size || "medium";
-      if (index === 0) size = "hero";
-      else if (index === 1 || index === 2) size = "large";
-      else if (index % 5 === 0) size = "small";
-      else if (!article.size) size = index % 2 === 0 ? "medium" : "small";
-      return { ...article, size };
-    });
+    // 縦長・横長・大・小を混ぜたパズル用サイズプール（下まで揃わない）
+    const basePool = [
+      "tall-slim",
+      "hero",
+      "small",
+      "compact",
+      "tall",
+      "wide",
+      "small",
+      "large",
+      "medium",
+      "tall-slim",
+      "compact",
+      "wide",
+      "small",
+      "large",
+      "medium",
+      "tall",
+      "compact",
+      "medium",
+    ];
+
+    const sizePool = [];
+    while (sizePool.length < picked.length) {
+      const chunk = basePool.slice();
+      for (let i = chunk.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(nextRand() * (i + 1));
+        [chunk[i], chunk[j]] = [chunk[j], chunk[i]];
+      }
+      sizePool.push(...chunk);
+    }
+
+    // 先頭が特大固定（左ばかり大きい）にならないよう調整
+    if (sizePool[0] === "hero" || sizePool[0] === "wide") {
+      const swapIdx = sizePool.findIndex((s, idx) => idx > 0 && (s === "tall-slim" || s === "small" || s === "compact"));
+      if (swapIdx > 0) {
+        [sizePool[0], sizePool[swapIdx]] = [sizePool[swapIdx], sizePool[0]];
+      }
+    }
+
+    // 同じサイズ（特に同じ幅の小カード）が連続しないように軽く入れ替え
+    for (let i = 1; i < picked.length; i += 1) {
+      if (sizePool[i] === sizePool[i - 1]) {
+        for (let k = i + 1; k < picked.length; k += 1) {
+          if (sizePool[k] !== sizePool[i - 1] && sizePool[k] !== sizePool[i + 1]) {
+            [sizePool[i], sizePool[k]] = [sizePool[k], sizePool[i]];
+            break;
+          }
+        }
+      }
+    }
+
+    return picked.map((article, index) => ({
+      ...article,
+      size: sizePool[index],
+    }));
   }
 
   function setText(id, text) {
