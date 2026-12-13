@@ -24,10 +24,10 @@
   --rule-width: 1px;
   --rule-thick: 3px;
 
-  /* レイアウト幅：制限せず画面いっぱいに＋右レール */
+  /* レイアウト幅：左＝記事（横書き）／右＝題字・ナビ（縦） */
   --max-width: none;
-  --rail-width: clamp(4.5rem, 9vw, 6.5rem);
-  --masthead-size: clamp(2.8rem, 9vw, 5.5rem);
+  --rail-width: clamp(5.75rem, 12vw, 8rem);
+  --masthead-size: clamp(2.4rem, 6vw, 3.6rem);
 }
 
 *,
@@ -92,7 +92,7 @@ button,
   min-width: 0;
 }
 
-/* 右端の大きなナビ列 */
+/* 右端：題字＋ナビを縦でまとめる列（記事は左側で横書き） */
 .side-rail {
   display: flex;
   flex-direction: column;
@@ -101,7 +101,29 @@ button,
   top: 0;
   align-self: start;
   background: var(--ink);
-  border-left: 0;
+}
+
+.side-rail__brand {
+  flex: 1.35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  text-decoration: none;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: var(--masthead-size);
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  padding: 1.4rem 0.2rem;
+  border-bottom: var(--rule-thick) double rgba(255, 253, 248, 0.45);
+  line-height: 1.05;
+}
+
+.side-rail__brand:hover {
+  color: #fff;
+  background: #111;
 }
 
 .side-rail__btn {
@@ -114,10 +136,10 @@ button,
   text-decoration: none;
   color: var(--paper);
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+  font-size: clamp(1.45rem, 3.8vw, 2.2rem);
   font-weight: 700;
-  letter-spacing: 0.35em;
-  padding: 1.2rem 0.35rem;
+  letter-spacing: 0.32em;
+  padding: 1.1rem 0.3rem;
   border-bottom: var(--rule-width) solid rgba(255, 253, 248, 0.35);
   line-height: 1.2;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -139,20 +161,18 @@ button,
 
 .site-header {
   border-bottom: var(--rule-thick) double var(--rule);
-  padding: 0.7rem var(--content-pad-x) 0.85rem;
+  padding: 0.65rem var(--content-pad-x) 0.75rem;
 }
 
 .top-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1.4rem;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  font-size: 1rem;
+  font-size: 0.95rem;
   letter-spacing: 0.04em;
-  border-bottom: var(--rule-width) solid var(--rule-light);
-  padding-bottom: 0.6rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.45rem;
 }
 
 .top-nav a {
@@ -165,40 +185,11 @@ button,
   border-bottom-color: var(--ink);
 }
 
-.masthead {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 0.85rem 0 1rem;
-  text-align: center;
-}
-
-/* 題字「多角新聞」だけ縦書き */
-.masthead__name {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 10vw, 5.8rem);
-  font-weight: 700;
-  letter-spacing: 0.35em;
-  line-height: 1.05;
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  height: clamp(11rem, 32vw, 17rem);
-}
-
-.masthead__name a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.masthead__tagline {
-  margin: 0;
-  font-size: 1rem;
+.header-tagline {
+  margin: 0 0 0.55rem;
+  font-size: 0.95rem;
   color: var(--ink-soft);
-  letter-spacing: 0.08em;
-  line-height: 1.6;
+  letter-spacing: 0.06em;
 }
 
 .issue-bar {
@@ -662,20 +653,28 @@ button,
     bottom: 0;
     top: auto;
     min-height: 0;
-    height: 4.25rem;
+    height: 4.5rem;
     flex-direction: row;
     z-index: 20;
     border-top: var(--rule-thick) solid var(--rule);
   }
 
+  .side-rail__brand,
   .side-rail__btn {
     writing-mode: horizontal-tb;
     text-orientation: mixed;
-    letter-spacing: 0.18em;
-    font-size: 1.25rem;
-    padding: 0.7rem 0.5rem;
+    letter-spacing: 0.12em;
+    font-size: 1.05rem;
+    padding: 0.65rem 0.4rem;
     border-bottom: 0;
     border-right: var(--rule-width) solid rgba(255, 253, 248, 0.35);
+    flex: 1;
+  }
+
+  .side-rail__brand {
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    border-bottom: 0;
   }
 
   .side-rail__btn:last-child {

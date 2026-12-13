@@ -216,6 +216,7 @@
     const issue = computeIssueNumber(meta);
     setText("issue-number", `第${issue}号`);
     setText("issue-date", formatDateJa(meta.updatedAt || new Date().toISOString()));
+    markSideNav();
   }
 
   function showStatus(container, message, isError) {
